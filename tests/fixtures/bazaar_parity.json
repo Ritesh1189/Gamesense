@@ -1,0 +1,1866 @@
+{
+ "config": {
+  "difficulty": "HARD",
+  "days": 10,
+  "start_cash": 1000000,
+  "rent": 30000,
+  "interest_pct": 2,
+  "max_loan": 500000,
+  "loan_step": 50000,
+  "products": [
+   {
+    "id": "milk",
+    "name": "Milk (1 L)",
+    "base_cost": 24,
+    "ref_price": 30,
+    "base_demand": 30,
+    "elasticity": 1.6,
+    "shelf_life": 1
+   },
+   {
+    "id": "biscuits",
+    "name": "Biscuits",
+    "base_cost": 8,
+    "ref_price": 12,
+    "base_demand": 45,
+    "elasticity": 1.3,
+    "shelf_life": 4
+   },
+   {
+    "id": "soap",
+    "name": "Soap",
+    "base_cost": 20,
+    "ref_price": 30,
+    "base_demand": 25,
+    "elasticity": 1.2,
+    "shelf_life": null
+   },
+   {
+    "id": "notebook",
+    "name": "Notebook",
+    "base_cost": 25,
+    "ref_price": 40,
+    "base_demand": 20,
+    "elasticity": 1.0,
+    "shelf_life": null
+   }
+  ],
+  "suppliers": [
+   {
+    "id": "bulk",
+    "name": "Bulk Bhai",
+    "price_pct": 88,
+    "min_order": 30
+   },
+   {
+    "id": "local",
+    "name": "Local Mart",
+    "price_pct": 100,
+    "min_order": 1
+   },
+   {
+    "id": "quick",
+    "name": "Quick Traders",
+    "price_pct": 112,
+    "min_order": 1
+   }
+  ],
+  "daily": [
+   {
+    "day": 1,
+    "trend": {
+     "milk": 1.02,
+     "biscuits": 0.83,
+     "soap": 1.03,
+     "notebook": 1.16
+    },
+    "ref": {
+     "milk": 31,
+     "biscuits": 10,
+     "soap": 31,
+     "notebook": 46
+    },
+    "cost": {
+     "milk": {
+      "bulk": 23,
+      "local": 26,
+      "quick": 29
+     },
+     "biscuits": {
+      "bulk": 7,
+      "local": 8,
+      "quick": 9
+     },
+     "soap": {
+      "bulk": 18,
+      "local": 20,
+      "quick": 23
+     },
+     "notebook": {
+      "bulk": 22,
+      "local": 25,
+      "quick": 28
+     }
+    },
+    "events": [],
+    "forecast": []
+   },
+   {
+    "day": 2,
+    "trend": {
+     "milk": 0.95,
+     "biscuits": 0.8,
+     "soap": 0.91,
+     "notebook": 1.16
+    },
+    "ref": {
+     "milk": 29,
+     "biscuits": 10,
+     "soap": 27,
+     "notebook": 46
+    },
+    "cost": {
+     "milk": {
+      "bulk": 29,
+      "local": 26,
+      "quick": 29
+     },
+     "biscuits": {
+      "bulk": 9,
+      "local": 8,
+      "quick": 9
+     },
+     "soap": {
+      "bulk": 24,
+      "local": 22,
+      "quick": 25
+     },
+     "notebook": {
+      "bulk": 27,
+      "local": 25,
+      "quick": 27
+     }
+    },
+    "events": [
+     {
+      "type": "supplier_increase",
+      "label": "Bulk Bhai raised its prices by 25% today.",
+      "scope": "none",
+      "demand_mult": 1.0,
+      "announced": false,
+      "supplier": "bulk",
+      "supplier_mult": 1.25
+     }
+    ],
+    "forecast": [
+     "Festival rush! Everyone is out shopping."
+    ]
+   },
+   {
+    "day": 3,
+    "trend": {
+     "milk": 0.99,
+     "biscuits": 0.85,
+     "soap": 0.89,
+     "notebook": 1.0
+    },
+    "ref": {
+     "milk": 30,
+     "biscuits": 10,
+     "soap": 27,
+     "notebook": 40
+    },
+    "cost": {
+     "milk": {
+      "bulk": 22,
+      "local": 24,
+      "quick": 27
+     },
+     "biscuits": {
+      "bulk": 7,
+      "local": 8,
+      "quick": 9
+     },
+     "soap": {
+      "bulk": 18,
+      "local": 20,
+      "quick": 23
+     },
+     "notebook": {
+      "bulk": 20,
+      "local": 23,
+      "quick": 25
+     }
+    },
+    "events": [
+     {
+      "type": "festival",
+      "label": "Festival rush! Everyone is out shopping.",
+      "scope": "all",
+      "demand_mult": 1.5,
+      "announced": true
+     }
+    ],
+    "forecast": []
+   },
+   {
+    "day": 4,
+    "trend": {
+     "milk": 0.92,
+     "biscuits": 0.97,
+     "soap": 1.01,
+     "notebook": 1.18
+    },
+    "ref": {
+     "milk": 26,
+     "biscuits": 11,
+     "soap": 29,
+     "notebook": 45
+    },
+    "cost": {
+     "milk": {
+      "bulk": 21,
+      "local": 24,
+      "quick": 27
+     },
+     "biscuits": {
+      "bulk": 7,
+      "local": 8,
+      "quick": 9
+     },
+     "soap": {
+      "bulk": 17,
+      "local": 19,
+      "quick": 22
+     },
+     "notebook": {
+      "bulk": 19,
+      "local": 22,
+      "quick": 24
+     }
+    },
+    "events": [
+     {
+      "type": "rival",
+      "label": "A rival shop opened nearby: fewer customers and lower market prices.",
+      "scope": "all",
+      "demand_mult": 0.9,
+      "ref_mult": 0.95,
+      "announced": false
+     }
+    ],
+    "forecast": [
+     "Rainy day: fewer customers will come."
+    ]
+   },
+   {
+    "day": 5,
+    "trend": {
+     "milk": 0.93,
+     "biscuits": 1.09,
+     "soap": 0.89,
+     "notebook": 1.25
+    },
+    "ref": {
+     "milk": 27,
+     "biscuits": 12,
+     "soap": 25,
+     "notebook": 48
+    },
+    "cost": {
+     "milk": {
+      "bulk": 20,
+      "local": 23,
+      "quick": 25
+     },
+     "biscuits": {
+      "bulk": 7,
+      "local": 7,
+      "quick": 8
+     },
+     "soap": {
+      "bulk": 17,
+      "local": 20,
+      "quick": 22
+     },
+     "notebook": {
+      "bulk": 19,
+      "local": 22,
+      "quick": 25
+     }
+    },
+    "events": [
+     {
+      "type": "rainy",
+      "label": "Rainy day: fewer customers will come.",
+      "scope": "all",
+      "demand_mult": 0.75,
+      "announced": true
+     },
+     {
+      "type": "rival",
+      "label": "A rival shop opened nearby: fewer customers and lower market prices.",
+      "scope": "all",
+      "demand_mult": 0.9,
+      "ref_mult": 0.95,
+      "announced": false
+     },
+     {
+      "type": "sudden_demand",
+      "label": "Sudden demand for Soap!",
+      "scope": "soap",
+      "demand_mult": 1.8,
+      "announced": false
+     }
+    ],
+    "forecast": [
+     "Rainy day: fewer customers will come."
+    ]
+   },
+   {
+    "day": 6,
+    "trend": {
+     "milk": 0.94,
+     "biscuits": 0.91,
+     "soap": 0.8,
+     "notebook": 1.25
+    },
+    "ref": {
+     "milk": 27,
+     "biscuits": 10,
+     "soap": 23,
+     "notebook": 48
+    },
+    "cost": {
+     "milk": {
+      "bulk": 19,
+      "local": 27,
+      "quick": 24
+     },
+     "biscuits": {
+      "bulk": 7,
+      "local": 10,
+      "quick": 9
+     },
+     "soap": {
+      "bulk": 16,
+      "local": 23,
+      "quick": 21
+     },
+     "notebook": {
+      "bulk": 19,
+      "local": 27,
+      "quick": 24
+     }
+    },
+    "events": [
+     {
+      "type": "rainy",
+      "label": "Rainy day: fewer customers will come.",
+      "scope": "all",
+      "demand_mult": 0.75,
+      "announced": true
+     },
+     {
+      "type": "rival",
+      "label": "A rival shop opened nearby: fewer customers and lower market prices.",
+      "scope": "all",
+      "demand_mult": 0.9,
+      "ref_mult": 0.95,
+      "announced": false
+     },
+     {
+      "type": "supplier_increase",
+      "label": "Local Mart raised its prices by 25% today.",
+      "scope": "none",
+      "demand_mult": 1.0,
+      "announced": false,
+      "supplier": "local",
+      "supplier_mult": 1.25
+     }
+    ],
+    "forecast": []
+   },
+   {
+    "day": 7,
+    "trend": {
+     "milk": 1.05,
+     "biscuits": 0.94,
+     "soap": 0.87,
+     "notebook": 1.12
+    },
+    "ref": {
+     "milk": 30,
+     "biscuits": 11,
+     "soap": 25,
+     "notebook": 43
+    },
+    "cost": {
+     "milk": {
+      "bulk": 19,
+      "local": 27,
+      "quick": 24
+     },
+     "biscuits": {
+      "bulk": 7,
+      "local": 11,
+      "quick": 9
+     },
+     "soap": {
+      "bulk": 17,
+      "local": 24,
+      "quick": 22
+     },
+     "notebook": {
+      "bulk": 19,
+      "local": 27,
+      "quick": 24
+     }
+    },
+    "events": [
+     {
+      "type": "rival",
+      "label": "A rival shop opened nearby: fewer customers and lower market prices.",
+      "scope": "all",
+      "demand_mult": 0.9,
+      "ref_mult": 0.95,
+      "announced": false
+     },
+     {
+      "type": "supplier_increase",
+      "label": "Local Mart raised its prices by 25% today.",
+      "scope": "none",
+      "demand_mult": 1.0,
+      "announced": false,
+      "supplier": "local",
+      "supplier_mult": 1.25
+     },
+     {
+      "type": "customer_discount",
+      "label": "Customers are asking for discounts today.",
+      "scope": "all",
+      "demand_mult": 1.0,
+      "needs_discount": true,
+      "announced": false
+     }
+    ],
+    "forecast": []
+   },
+   {
+    "day": 8,
+    "trend": {
+     "milk": 0.91,
+     "biscuits": 0.8,
+     "soap": 0.8,
+     "notebook": 1.25
+    },
+    "ref": {
+     "milk": 26,
+     "biscuits": 9,
+     "soap": 23,
+     "notebook": 48
+    },
+    "cost": {
+     "milk": {
+      "bulk": 19,
+      "local": 22,
+      "quick": 24
+     },
+     "biscuits": {
+      "bulk": 7,
+      "local": 8,
+      "quick": 9
+     },
+     "soap": {
+      "bulk": 18,
+      "local": 21,
+      "quick": 24
+     },
+     "notebook": {
+      "bulk": 19,
+      "local": 21,
+      "quick": 24
+     }
+    },
+    "events": [
+     {
+      "type": "rival",
+      "label": "A rival shop opened nearby: fewer customers and lower market prices.",
+      "scope": "all",
+      "demand_mult": 0.9,
+      "ref_mult": 0.95,
+      "announced": false
+     },
+     {
+      "type": "sudden_demand",
+      "label": "Sudden demand for Notebook!",
+      "scope": "notebook",
+      "demand_mult": 1.8,
+      "announced": false
+     }
+    ],
+    "forecast": [
+     "Festival rush! Everyone is out shopping."
+    ]
+   },
+   {
+    "day": 9,
+    "trend": {
+     "milk": 1.04,
+     "biscuits": 0.89,
+     "soap": 0.92,
+     "notebook": 1.25
+    },
+    "ref": {
+     "milk": 30,
+     "biscuits": 10,
+     "soap": 26,
+     "notebook": 48
+    },
+    "cost": {
+     "milk": {
+      "bulk": 19,
+      "local": 22,
+      "quick": 25
+     },
+     "biscuits": {
+      "bulk": 7,
+      "local": 8,
+      "quick": 9
+     },
+     "soap": {
+      "bulk": 17,
+      "local": 19,
+      "quick": 22
+     },
+     "notebook": {
+      "bulk": 20,
+      "local": 23,
+      "quick": 26
+     }
+    },
+    "events": [
+     {
+      "type": "festival",
+      "label": "Festival rush! Everyone is out shopping.",
+      "scope": "all",
+      "demand_mult": 1.5,
+      "announced": true
+     },
+     {
+      "type": "rival",
+      "label": "A rival shop opened nearby: fewer customers and lower market prices.",
+      "scope": "all",
+      "demand_mult": 0.9,
+      "ref_mult": 0.95,
+      "announced": false
+     }
+    ],
+    "forecast": []
+   },
+   {
+    "day": 10,
+    "trend": {
+     "milk": 0.89,
+     "biscuits": 1.07,
+     "soap": 0.82,
+     "notebook": 1.08
+    },
+    "ref": {
+     "milk": 25,
+     "biscuits": 12,
+     "soap": 23,
+     "notebook": 41
+    },
+    "cost": {
+     "milk": {
+      "bulk": 21,
+      "local": 24,
+      "quick": 27
+     },
+     "biscuits": {
+      "bulk": 7,
+      "local": 7,
+      "quick": 8
+     },
+     "soap": {
+      "bulk": 17,
+      "local": 19,
+      "quick": 21
+     },
+     "notebook": {
+      "bulk": 22,
+      "local": 25,
+      "quick": 27
+     }
+    },
+    "events": [
+     {
+      "type": "rival",
+      "label": "A rival shop opened nearby: fewer customers and lower market prices.",
+      "scope": "all",
+      "demand_mult": 0.9,
+      "ref_mult": 0.95,
+      "announced": false
+     },
+     {
+      "type": "customer_discount",
+      "label": "Customers are asking for discounts today.",
+      "scope": "all",
+      "demand_mult": 1.0,
+      "needs_discount": true,
+      "announced": false
+     }
+    ],
+    "forecast": []
+   }
+  ],
+  "calc_check_days": [
+   2,
+   4,
+   6,
+   8,
+   10
+  ]
+ },
+ "actions": [
+  {
+   "op": "day",
+   "day": 1
+  },
+  {
+   "op": "buy",
+   "product": "milk",
+   "supplier": "local",
+   "qty": 32
+  },
+  {
+   "op": "buy",
+   "product": "biscuits",
+   "supplier": "quick",
+   "qty": 50
+  },
+  {
+   "op": "buy",
+   "product": "soap",
+   "supplier": "bulk",
+   "qty": 32
+  },
+  {
+   "op": "buy",
+   "product": "notebook",
+   "supplier": "local",
+   "qty": 26
+  },
+  {
+   "op": "price",
+   "product": "milk",
+   "price": 31,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "biscuits",
+   "price": 9,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "soap",
+   "price": 31,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "notebook",
+   "price": 46,
+   "discount": 0
+  },
+  {
+   "op": "forecast",
+   "value": 112200
+  },
+  {
+   "op": "end_day",
+   "day": 1
+  },
+  {
+   "op": "day",
+   "day": 2
+  },
+  {
+   "op": "loan",
+   "amount": 200000
+  },
+  {
+   "op": "buy",
+   "product": "milk",
+   "supplier": "quick",
+   "qty": 32
+  },
+  {
+   "op": "buy",
+   "product": "biscuits",
+   "supplier": "bulk",
+   "qty": 42
+  },
+  {
+   "op": "buy",
+   "product": "soap",
+   "supplier": "local",
+   "qty": 26
+  },
+  {
+   "op": "buy",
+   "product": "notebook",
+   "supplier": "quick",
+   "qty": 23
+  },
+  {
+   "op": "price",
+   "product": "milk",
+   "price": 29,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "biscuits",
+   "price": 9,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "soap",
+   "price": 27,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "notebook",
+   "price": 46,
+   "discount": 0
+  },
+  {
+   "op": "forecast",
+   "value": 68400
+  },
+  {
+   "op": "end_day",
+   "day": 2
+  },
+  {
+   "op": "day",
+   "day": 3
+  },
+  {
+   "op": "buy",
+   "product": "milk",
+   "supplier": "bulk",
+   "qty": 55
+  },
+  {
+   "op": "buy",
+   "product": "biscuits",
+   "supplier": "local",
+   "qty": 41
+  },
+  {
+   "op": "buy",
+   "product": "soap",
+   "supplier": "quick",
+   "qty": 23
+  },
+  {
+   "op": "buy",
+   "product": "notebook",
+   "supplier": "bulk",
+   "qty": 30
+  },
+  {
+   "op": "price",
+   "product": "milk",
+   "price": 33,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "biscuits",
+   "price": 13,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "soap",
+   "price": 30,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "notebook",
+   "price": 43,
+   "discount": 0
+  },
+  {
+   "op": "forecast",
+   "value": 181700
+  },
+  {
+   "op": "end_day",
+   "day": 3
+  },
+  {
+   "op": "day",
+   "day": 4
+  },
+  {
+   "op": "buy",
+   "product": "milk",
+   "supplier": "local",
+   "qty": 32
+  },
+  {
+   "op": "buy",
+   "product": "biscuits",
+   "supplier": "quick",
+   "qty": 35
+  },
+  {
+   "op": "buy",
+   "product": "soap",
+   "supplier": "bulk",
+   "qty": 30
+  },
+  {
+   "op": "buy",
+   "product": "notebook",
+   "supplier": "local",
+   "qty": 21
+  },
+  {
+   "op": "price",
+   "product": "milk",
+   "price": 26,
+   "discount": 5
+  },
+  {
+   "op": "price",
+   "product": "biscuits",
+   "price": 10,
+   "discount": 5
+  },
+  {
+   "op": "price",
+   "product": "soap",
+   "price": 29,
+   "discount": 5
+  },
+  {
+   "op": "price",
+   "product": "notebook",
+   "price": 45,
+   "discount": 5
+  },
+  {
+   "op": "forecast",
+   "value": 94205
+  },
+  {
+   "op": "end_day",
+   "day": 4
+  },
+  {
+   "op": "day",
+   "day": 5
+  },
+  {
+   "op": "buy",
+   "product": "milk",
+   "supplier": "quick",
+   "qty": 32
+  },
+  {
+   "op": "buy",
+   "product": "biscuits",
+   "supplier": "bulk",
+   "qty": 46
+  },
+  {
+   "op": "buy",
+   "product": "soap",
+   "supplier": "local",
+   "qty": 23
+  },
+  {
+   "op": "buy",
+   "product": "notebook",
+   "supplier": "quick",
+   "qty": 22
+  },
+  {
+   "op": "price",
+   "product": "milk",
+   "price": 27,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "biscuits",
+   "price": 11,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "soap",
+   "price": 25,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "notebook",
+   "price": 48,
+   "discount": 0
+  },
+  {
+   "op": "forecast",
+   "value": 105300
+  },
+  {
+   "op": "end_day",
+   "day": 5
+  },
+  {
+   "op": "day",
+   "day": 6
+  },
+  {
+   "op": "buy",
+   "product": "milk",
+   "supplier": "bulk",
+   "qty": 32
+  },
+  {
+   "op": "buy",
+   "product": "biscuits",
+   "supplier": "local",
+   "qty": 37
+  },
+  {
+   "op": "buy",
+   "product": "soap",
+   "supplier": "quick",
+   "qty": 27
+  },
+  {
+   "op": "buy",
+   "product": "notebook",
+   "supplier": "bulk",
+   "qty": 30
+  },
+  {
+   "op": "price",
+   "product": "milk",
+   "price": 30,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "biscuits",
+   "price": 13,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "soap",
+   "price": 26,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "notebook",
+   "price": 51,
+   "discount": 0
+  },
+  {
+   "op": "forecast",
+   "value": 190000
+  },
+  {
+   "op": "end_day",
+   "day": 6
+  },
+  {
+   "op": "day",
+   "day": 7
+  },
+  {
+   "op": "repay",
+   "amount": 100000
+  },
+  {
+   "op": "buy",
+   "product": "milk",
+   "supplier": "local",
+   "qty": 32
+  },
+  {
+   "op": "buy",
+   "product": "biscuits",
+   "supplier": "quick",
+   "qty": 17
+  },
+  {
+   "op": "buy",
+   "product": "soap",
+   "supplier": "bulk",
+   "qty": 30
+  },
+  {
+   "op": "buy",
+   "product": "notebook",
+   "supplier": "local",
+   "qty": 3
+  },
+  {
+   "op": "price",
+   "product": "milk",
+   "price": 30,
+   "discount": 10
+  },
+  {
+   "op": "price",
+   "product": "biscuits",
+   "price": 10,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "soap",
+   "price": 25,
+   "discount": 10
+  },
+  {
+   "op": "price",
+   "product": "notebook",
+   "price": 43,
+   "discount": 0
+  },
+  {
+   "op": "forecast",
+   "value": 81350
+  },
+  {
+   "op": "end_day",
+   "day": 7
+  },
+  {
+   "op": "day",
+   "day": 8
+  },
+  {
+   "op": "buy",
+   "product": "milk",
+   "supplier": "quick",
+   "qty": 32
+  },
+  {
+   "op": "buy",
+   "product": "biscuits",
+   "supplier": "bulk",
+   "qty": 36
+  },
+  {
+   "op": "buy",
+   "product": "soap",
+   "supplier": "local",
+   "qty": 5
+  },
+  {
+   "op": "buy",
+   "product": "notebook",
+   "supplier": "quick",
+   "qty": 17
+  },
+  {
+   "op": "price",
+   "product": "milk",
+   "price": 26,
+   "discount": 5
+  },
+  {
+   "op": "price",
+   "product": "biscuits",
+   "price": 8,
+   "discount": 5
+  },
+  {
+   "op": "price",
+   "product": "soap",
+   "price": 23,
+   "discount": 5
+  },
+  {
+   "op": "price",
+   "product": "notebook",
+   "price": 48,
+   "discount": 5
+  },
+  {
+   "op": "forecast",
+   "value": 74220
+  },
+  {
+   "op": "end_day",
+   "day": 8
+  },
+  {
+   "op": "day",
+   "day": 9
+  },
+  {
+   "op": "buy",
+   "product": "milk",
+   "supplier": "bulk",
+   "qty": 32
+  },
+  {
+   "op": "buy",
+   "product": "biscuits",
+   "supplier": "local",
+   "qty": 39
+  },
+  {
+   "op": "buy",
+   "product": "soap",
+   "supplier": "quick",
+   "qty": 19
+  },
+  {
+   "op": "buy",
+   "product": "notebook",
+   "supplier": "bulk",
+   "qty": 30
+  },
+  {
+   "op": "price",
+   "product": "milk",
+   "price": 33,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "biscuits",
+   "price": 13,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "soap",
+   "price": 29,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "notebook",
+   "price": 51,
+   "discount": 0
+  },
+  {
+   "op": "forecast",
+   "value": 190800
+  },
+  {
+   "op": "end_day",
+   "day": 9
+  },
+  {
+   "op": "day",
+   "day": 10
+  },
+  {
+   "op": "buy",
+   "product": "milk",
+   "supplier": "local",
+   "qty": 32
+  },
+  {
+   "op": "buy",
+   "product": "biscuits",
+   "supplier": "quick",
+   "qty": 33
+  },
+  {
+   "op": "buy",
+   "product": "soap",
+   "supplier": "bulk",
+   "qty": 30
+  },
+  {
+   "op": "buy",
+   "product": "notebook",
+   "supplier": "local",
+   "qty": 26
+  },
+  {
+   "op": "price",
+   "product": "milk",
+   "price": 25,
+   "discount": 10
+  },
+  {
+   "op": "price",
+   "product": "biscuits",
+   "price": 11,
+   "discount": 0
+  },
+  {
+   "op": "price",
+   "product": "soap",
+   "price": 23,
+   "discount": 10
+  },
+  {
+   "op": "price",
+   "product": "notebook",
+   "price": 41,
+   "discount": 0
+  },
+  {
+   "op": "forecast",
+   "value": 62250
+  },
+  {
+   "op": "end_day",
+   "day": 10
+  }
+ ],
+ "expected_days": [
+  {
+   "day": 1,
+   "products": {
+    "milk": {
+     "demand": 31,
+     "avail": 32,
+     "sold": 31,
+     "stockout": false,
+     "revenue": 96100,
+     "cogs": 80600,
+     "price": 31,
+     "disc": 0,
+     "wasted_qty": 1,
+     "wasted_cost": 2600
+    },
+    "biscuits": {
+     "demand": 42,
+     "avail": 50,
+     "sold": 42,
+     "stockout": false,
+     "revenue": 37800,
+     "cogs": 37800,
+     "price": 9,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "soap": {
+     "demand": 26,
+     "avail": 32,
+     "sold": 26,
+     "stockout": false,
+     "revenue": 80600,
+     "cogs": 46800,
+     "price": 31,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "notebook": {
+     "demand": 23,
+     "avail": 26,
+     "sold": 23,
+     "stockout": false,
+     "revenue": 105800,
+     "cogs": 57500,
+     "price": 46,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    }
+   },
+   "revenue": 320300,
+   "cogs": 222700,
+   "wastage": 2600,
+   "rent": 30000,
+   "interest": 0,
+   "cash_before_open": 749200,
+   "profit": 65000,
+   "cash_after": 1039500,
+   "bankrupt": false
+  },
+  {
+   "day": 2,
+   "products": {
+    "milk": {
+     "demand": 29,
+     "avail": 32,
+     "sold": 29,
+     "stockout": false,
+     "revenue": 84100,
+     "cogs": 84100,
+     "price": 29,
+     "disc": 0,
+     "wasted_qty": 3,
+     "wasted_cost": 8700
+    },
+    "biscuits": {
+     "demand": 41,
+     "avail": 50,
+     "sold": 41,
+     "stockout": false,
+     "revenue": 36900,
+     "cogs": 36900,
+     "price": 9,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "soap": {
+     "demand": 23,
+     "avail": 32,
+     "sold": 23,
+     "stockout": false,
+     "revenue": 62100,
+     "cogs": 48200,
+     "price": 27,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "notebook": {
+     "demand": 23,
+     "avail": 26,
+     "sold": 23,
+     "stockout": false,
+     "revenue": 105800,
+     "cogs": 61500,
+     "price": 46,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    }
+   },
+   "revenue": 288900,
+   "cogs": 230700,
+   "wastage": 8700,
+   "rent": 30000,
+   "interest": 4000,
+   "cash_before_open": 989600,
+   "profit": 15500,
+   "cash_after": 1244500,
+   "bankrupt": false
+  },
+  {
+   "day": 3,
+   "products": {
+    "milk": {
+     "demand": 37,
+     "avail": 55,
+     "sold": 37,
+     "stockout": false,
+     "revenue": 122100,
+     "cogs": 81400,
+     "price": 33,
+     "disc": 0,
+     "wasted_qty": 18,
+     "wasted_cost": 39600
+    },
+    "biscuits": {
+     "demand": 35,
+     "avail": 50,
+     "sold": 35,
+     "stockout": false,
+     "revenue": 45500,
+     "cogs": 28900,
+     "price": 13,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "soap": {
+     "demand": 29,
+     "avail": 32,
+     "sold": 29,
+     "stockout": false,
+     "revenue": 87000,
+     "cogs": 65800,
+     "price": 30,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "notebook": {
+     "demand": 28,
+     "avail": 33,
+     "sold": 28,
+     "stockout": false,
+     "revenue": 120400,
+     "cogs": 58100,
+     "price": 43,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    }
+   },
+   "revenue": 375000,
+   "cogs": 234200,
+   "wastage": 39600,
+   "rent": 30000,
+   "interest": 4000,
+   "cash_before_open": 977800,
+   "profit": 67200,
+   "cash_after": 1318800,
+   "bankrupt": false
+  },
+  {
+   "day": 4,
+   "products": {
+    "milk": {
+     "demand": 27,
+     "avail": 32,
+     "sold": 27,
+     "stockout": false,
+     "revenue": 66690,
+     "cogs": 64800,
+     "price": 26,
+     "disc": 5,
+     "wasted_qty": 5,
+     "wasted_cost": 12000
+    },
+    "biscuits": {
+     "demand": 46,
+     "avail": 50,
+     "sold": 46,
+     "stockout": false,
+     "revenue": 43700,
+     "cogs": 39900,
+     "price": 10,
+     "disc": 5,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "soap": {
+     "demand": 24,
+     "avail": 33,
+     "sold": 24,
+     "stockout": false,
+     "revenue": 66120,
+     "cogs": 42600,
+     "price": 29,
+     "disc": 5,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "notebook": {
+     "demand": 22,
+     "avail": 26,
+     "sold": 22,
+     "stockout": false,
+     "revenue": 94050,
+     "cogs": 47400,
+     "price": 45,
+     "disc": 5,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    }
+   },
+   "revenue": 270560,
+   "cogs": 194700,
+   "wastage": 12000,
+   "rent": 30000,
+   "interest": 4000,
+   "cash_before_open": 1113300,
+   "profit": 29860,
+   "cash_after": 1349860,
+   "bankrupt": false
+  },
+  {
+   "day": 5,
+   "products": {
+    "milk": {
+     "demand": 19,
+     "avail": 32,
+     "sold": 19,
+     "stockout": false,
+     "revenue": 51300,
+     "cogs": 47500,
+     "price": 27,
+     "disc": 0,
+     "wasted_qty": 13,
+     "wasted_cost": 32500
+    },
+    "biscuits": {
+     "demand": 37,
+     "avail": 50,
+     "sold": 37,
+     "stockout": false,
+     "revenue": 40700,
+     "cogs": 26700,
+     "price": 11,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "soap": {
+     "demand": 27,
+     "avail": 32,
+     "sold": 27,
+     "stockout": false,
+     "revenue": 67500,
+     "cogs": 51300,
+     "price": 25,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "notebook": {
+     "demand": 17,
+     "avail": 26,
+     "sold": 17,
+     "stockout": false,
+     "revenue": 81600,
+     "cogs": 41300,
+     "price": 48,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    }
+   },
+   "revenue": 241100,
+   "cogs": 166800,
+   "wastage": 32500,
+   "rent": 30000,
+   "interest": 4000,
+   "cash_before_open": 1136660,
+   "profit": 7800,
+   "cash_after": 1343760,
+   "bankrupt": false
+  },
+  {
+   "day": 6,
+   "products": {
+    "milk": {
+     "demand": 16,
+     "avail": 32,
+     "sold": 16,
+     "stockout": false,
+     "revenue": 48000,
+     "cogs": 30400,
+     "price": 30,
+     "disc": 0,
+     "wasted_qty": 16,
+     "wasted_cost": 30400
+    },
+    "biscuits": {
+     "demand": 17,
+     "avail": 50,
+     "sold": 17,
+     "stockout": false,
+     "revenue": 22100,
+     "cogs": 13100,
+     "price": 13,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "soap": {
+     "demand": 11,
+     "avail": 32,
+     "sold": 11,
+     "stockout": false,
+     "revenue": 28600,
+     "cogs": 22600,
+     "price": 26,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "notebook": {
+     "demand": 16,
+     "avail": 39,
+     "sold": 16,
+     "stockout": false,
+     "revenue": 81600,
+     "cogs": 35800,
+     "price": 51,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    }
+   },
+   "revenue": 180300,
+   "cogs": 101900,
+   "wastage": 30400,
+   "rent": 30000,
+   "interest": 4000,
+   "cash_before_open": 1132260,
+   "profit": 14000,
+   "cash_after": 1278560,
+   "bankrupt": false
+  },
+  {
+   "day": 7,
+   "products": {
+    "milk": {
+     "demand": 36,
+     "avail": 32,
+     "sold": 32,
+     "stockout": true,
+     "revenue": 86400,
+     "cogs": 86400,
+     "price": 30,
+     "disc": 10,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "biscuits": {
+     "demand": 36,
+     "avail": 50,
+     "sold": 36,
+     "stockout": false,
+     "revenue": 36000,
+     "cogs": 35700,
+     "price": 10,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "soap": {
+     "demand": 24,
+     "avail": 51,
+     "sold": 24,
+     "stockout": false,
+     "revenue": 54000,
+     "cogs": 49200,
+     "price": 25,
+     "disc": 10,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "notebook": {
+     "demand": 17,
+     "avail": 26,
+     "sold": 17,
+     "stockout": false,
+     "revenue": 73100,
+     "cogs": 32300,
+     "price": 43,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    }
+   },
+   "revenue": 249500,
+   "cogs": 203600,
+   "wastage": 0,
+   "rent": 30000,
+   "interest": 2000,
+   "cash_before_open": 1017760,
+   "profit": 13900,
+   "cash_after": 1235260,
+   "bankrupt": false
+  },
+  {
+   "day": 8,
+   "products": {
+    "milk": {
+     "demand": 27,
+     "avail": 32,
+     "sold": 27,
+     "stockout": false,
+     "revenue": 66690,
+     "cogs": 64800,
+     "price": 26,
+     "disc": 5,
+     "wasted_qty": 5,
+     "wasted_cost": 12000
+    },
+    "biscuits": {
+     "demand": 39,
+     "avail": 50,
+     "sold": 39,
+     "stockout": false,
+     "revenue": 29640,
+     "cogs": 30100,
+     "price": 8,
+     "disc": 5,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "soap": {
+     "demand": 19,
+     "avail": 32,
+     "sold": 19,
+     "stockout": false,
+     "revenue": 41515,
+     "cogs": 32300,
+     "price": 23,
+     "disc": 5,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "notebook": {
+     "demand": 43,
+     "avail": 26,
+     "sold": 26,
+     "stockout": true,
+     "revenue": 118560,
+     "cogs": 60300,
+     "price": 48,
+     "disc": 5,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    }
+   },
+   "revenue": 256405,
+   "cogs": 187500,
+   "wastage": 12000,
+   "rent": 30000,
+   "interest": 2000,
+   "cash_before_open": 1081960,
+   "profit": 24905,
+   "cash_after": 1306365,
+   "bankrupt": false
+  },
+  {
+   "day": 9,
+   "products": {
+    "milk": {
+     "demand": 35,
+     "avail": 32,
+     "sold": 32,
+     "stockout": true,
+     "revenue": 105600,
+     "cogs": 60800,
+     "price": 33,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "biscuits": {
+     "demand": 33,
+     "avail": 50,
+     "sold": 33,
+     "stockout": false,
+     "revenue": 42900,
+     "cogs": 25300,
+     "price": 13,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "soap": {
+     "demand": 27,
+     "avail": 32,
+     "sold": 27,
+     "stockout": false,
+     "revenue": 78300,
+     "cogs": 54900,
+     "price": 29,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "notebook": {
+     "demand": 32,
+     "avail": 30,
+     "sold": 30,
+     "stockout": true,
+     "revenue": 153000,
+     "cogs": 60000,
+     "price": 51,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    }
+   },
+   "revenue": 379800,
+   "cogs": 201000,
+   "wastage": 0,
+   "rent": 30000,
+   "interest": 2000,
+   "cash_before_open": 1112565,
+   "profit": 146800,
+   "cash_after": 1460365,
+   "bankrupt": false
+  },
+  {
+   "day": 10,
+   "products": {
+    "milk": {
+     "demand": 31,
+     "avail": 32,
+     "sold": 31,
+     "stockout": false,
+     "revenue": 69750,
+     "cogs": 74400,
+     "price": 25,
+     "disc": 10,
+     "wasted_qty": 1,
+     "wasted_cost": 2400
+    },
+    "biscuits": {
+     "demand": 41,
+     "avail": 50,
+     "sold": 41,
+     "stockout": false,
+     "revenue": 45100,
+     "cogs": 32800,
+     "price": 11,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "soap": {
+     "demand": 23,
+     "avail": 35,
+     "sold": 23,
+     "stockout": false,
+     "revenue": 47610,
+     "cogs": 41600,
+     "price": 23,
+     "disc": 10,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    },
+    "notebook": {
+     "demand": 17,
+     "avail": 26,
+     "sold": 17,
+     "stockout": false,
+     "revenue": 69700,
+     "cogs": 42500,
+     "price": 41,
+     "disc": 0,
+     "wasted_qty": 0,
+     "wasted_cost": 0
+    }
+   },
+   "revenue": 232160,
+   "cogs": 191300,
+   "wastage": 2400,
+   "rent": 30000,
+   "interest": 2000,
+   "cash_before_open": 1241165,
+   "profit": 6460,
+   "cash_after": 1441325,
+   "bankrupt": false
+  }
+ ],
+ "expected_settle": {
+  "cash": 1341325,
+  "leftover_cost": 50100,
+  "liquidation_value": 25050,
+  "net_worth": 1366375,
+  "profit": 366375,
+  "bankrupt": false
+ }
+}
